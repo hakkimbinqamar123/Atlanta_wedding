@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>atlanta_studio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+
+  <style>
+    /* ==== GENERAL THEME ==== */
+    body {
+      background-color: #1f382d;
+      color: #d8b46b;
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: #d8b46b;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    /* ==== SECTION SPACING ==== */
+    section {
+      padding-top: 50px;
+      padding-bottom: 50px;
+    }
+
+    /* Add smaller padding for hero to keep visual focus */
+    #hero {
+      padding-top: 100px;
+      padding-bottom: 100px;
+    }
+
+    /* Adjust top spacing for sections that follow another section closely */
+    #award,
+    #gallery,
+    #about,
+    #services,
+    #testimonials,
+    #contact {
+      margin-top: 40px;
+      margin-bottom: 40px;
+    }
+
+    /* Optional: make horizontal rules lighter and elegant */
+    hr {
+      border: none;
+      height: 1px;
+      background: rgba(216, 180, 107, 0.2);
+      margin: 80px auto;
+      width: 70%;
+    }
+
+
+    p {
+      color: #e9d7a1;
+    }
+
+    /* ==== NAVBAR ==== */
+    nav {
+      border-bottom: 1px solid rgba(216, 180, 107, 0.3);
+      padding: 20px 0;
+      animation: fadeDown 1s ease-in-out;
+    }
+
+    nav a {
+      color: #d8b46b;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    .brand-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      background: #000;
+      border: 2px solid #d8b46b;
+      color: #d8b46b;
+      border-radius: 50%;
+      padding: 10px 18px;
+    }
+
+    /* ==== BUTTONS ==== */
+    .btn-gold {
+      border: 1px solid #d8b46b;
+      color: #d8b46b;
+      border-radius: 50px;
+      padding: 10px 28px;
+      transition: all 0.4s ease;
+      font-weight: 500;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(216, 180, 107, 0.2);
+      transition: left 0.4s ease;
+    }
+
+    .btn-gold:hover::after {
+      left: 0;
+    }
+
+    .btn-gold:hover {
+      background-color: #d8b46b;
+      color: #1f382d;
+    }
+
+    #hero {
+      background-color: white;
+      color: #d8b46b;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    #hero h3,
+    #hero h1,
+    #hero p,
+    #hero a {
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 1.5s ease forwards;
+    }
+
+    #hero h3 {
+      animation-delay: 0.5s;
+    }
+
+    #hero h1 {
+      animation-delay: 1s;
+    }
+
+    #hero p {
+      animation-delay: 1.5s;
+    }
+
+    #hero a {
+      animation-delay: 2s;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==== GALLERY ==== */
+    .gallery img {
+      border-radius: 12px;
+      transition: transform 0.4s ease, box-shadow 0.3s ease;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    .gallery img.show {
+      opacity: 1;
+      transform: scale(1);
+      transition: all 0.6s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(216, 180, 107, 0.4);
+    }
+
+    /* ==== SCROLL ANIMATIONS ==== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 1s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==== TESTIMONIALS ==== */
+    #testimonials .carousel-item {
+      transition: transform 0.8s ease, opacity 1s ease;
+    }
+
+    #testimonials .carousel-item.active {
+      transform: scale(1.02);
+      opacity: 1;
+    }
+
+    #testimonials .carousel-item {
+      opacity: 0.6;
+    }
+
+    /* ==== FOOTER ==== */
+    footer {
+      background-color: #12261c;
+      color: #d8b46b;
+      padding: 50px 0;
+      border-top: 1px solid rgba(216, 180, 107, 0.2);
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Scroll animation
+    const reveals = document.querySelectorAll('.reveal, .gallery img');
+    window.addEventListener('scroll', () => {
+      for (let el of reveals) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          el.classList.add('active', 'show');
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>
